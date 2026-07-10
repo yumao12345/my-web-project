@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: qimao-ip-platform
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: python -V
+    startCommand: python server.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: QIMAO_DATA_DIR
+        value: /opt/render/project/src/data
+      - key: QIMAO_ADMIN_PASSWORD
+        sync: false
+      - key: QIMAO_DEMO_ACCESS_CODE
+        sync: false

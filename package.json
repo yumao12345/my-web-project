@@ -1,0 +1,9 @@
+{
+  "name": "qimao-ip-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "python3 server.py",
+    "preview": "python3 server.py"
+  }
+}

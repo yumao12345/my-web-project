@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>七猫IP改编一体化平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <h1><img src="qimao-logo.png" alt="七猫logo" />七猫IP改编一体化平台</h1>
+        <div class="entry-group" aria-label="登录入口">
+          <button class="bell-button hidden" type="button" id="messageButton" aria-label="消息">
+            <span>铃</span>
+            <strong class="hidden" id="messageBadge">0</strong>
+          </button>
+          <span class="user-badge hidden" id="userBadge"></span>
+          <button class="entry-button" type="button" data-role="writer">编剧入口</button>
+          <button class="entry-button" type="button" data-role="editor">七猫编辑入口</button>
+          <button class="entry-button primary" type="button" data-role="admin">管理员入口</button>
+          <button class="entry-button hidden" type="button" id="logoutButton">退出</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar" aria-label="主导航">
+          <button class="nav-button active" type="button" data-view="home">首页</button>
+          <button class="nav-button nav-parent" type="button" id="ipNavToggle">IP库</button>
+          <div class="subnav" id="ipSubnav">
+            <button class="subnav-button" type="button" data-view="ip">总IP库</button>
+            <button class="subnav-button" type="button" data-view="curated">编辑严选IP库</button>
+          </div>
+          <button class="nav-button" type="button" data-view="submission">稿件管理</button>
+          <button class="nav-button" type="button" data-view="editor">我的后台</button>
+          <button class="nav-button" type="button" data-view="profile">用户主页</button>
+          <button class="nav-button" type="button" data-view="admin">权限管理</button>
+        </aside>
+
+        <main class="workspace">
+          <section class="view active" id="home-view">
+            <div class="public-home">
+              <section class="site-hero" aria-labelledby="siteHeroTitle">
+                <div class="site-hero-content">
+                  <p class="welcome-kicker">Qimao IP Adaptation Platform</p>
+                  <h2 id="siteHeroTitle">七猫 IP 改编一体化平台</h2>
+                  <p class="site-hero-lead">连接优质 IP、创作者投稿与编辑审核，让编剧合作和内部改编流程在同一个平台上推进。</p>
+                  <div class="site-hero-actions" aria-label="主要操作">
+                    <button class="site-button primary" type="button" data-role="writer">编剧合作入口</button>
+                    <button class="site-button" type="button" data-scroll-target="creatorJourney">查看投稿流程</button>
+                    <button class="site-button quiet" type="button" data-role="editor">内部编辑入口</button>
+                  </div>
+                </div>
+                <div class="site-hero-panel" aria-label="平台能力概览">
+                  <div class="hero-panel-row">
+                    <span>IP库</span>
+                    <strong>集中筛选</strong>
+                  </div>
+                  <div class="hero-panel-row">
+                    <span>稿件</span>
+                    <strong>定向流转</strong>
+                  </div>
+                  <div class="hero-panel-row">
+                    <span>协作</span>
+                    <strong>消息同步</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section class="audience-grid" aria-label="访问路径">
+                <article class="audience-card creator-card">
+                  <span class="card-label">编剧 / 创作者</span>
+                  <h3>找到合适的 IP，提交改编稿件</h3>
+                  <p>查看平台方向，选择适合创作的题材，提交剧本后跟进审核反馈和合作进度。</p>
+                  <button class="text-link-button" type="button" data-scroll-target="creatorApply">提交合作申请</button>
+                </article>
+                <article class="audience-card editor-card">
+                  <span class="card-label">内部编辑</span>
+                  <h3>继续使用现有编辑后台</h3>
+                  <p>保留编辑入口、严选 IP、稿件管理、审核处理、协作留言和站内消息，不影响原有业务流程。</p>
+                  <button class="text-link-button" type="button" data-role="editor">进入编辑登录</button>
+                </article>
+              </section>
+
+              <section class="site-section" aria-labelledby="platformFeaturesTitle">
+                <div class="section-heading">
+                  <p class="welcome-kicker">Platform Capabilities</p>
+                  <h3 id="platformFeaturesTitle">公开展示平台能力，内部数据仍受保护</h3>
+                </div>
+                <div class="feature-grid">
+                  <article>
+                    <span>01</span>
+                    <h4>IP 库能力</h4>
+                    <p>集中管理可改编 IP，支持搜索、筛选、全文链接和导入维护。</p>
+                  </article>
+                  <article>
+                    <span>02</span>
+                    <h4>编辑严选 IP</h4>
+                    <p>编辑可形成个人严选库，便于围绕题材方向推进改编合作。</p>
+                  </article>
+                  <article>
+                    <span>03</span>
+                    <h4>编剧投稿</h4>
+                    <p>创作者可围绕具体 IP 上传稿件，并查看自己的投稿记录。</p>
+                  </article>
+                  <article>
+                    <span>04</span>
+                    <h4>审核流转</h4>
+                    <p>稿件进入对应编辑后台，支持驳回、初审通过、复审驳回和可签约。</p>
+                  </article>
+                  <article>
+                    <span>05</span>
+                    <h4>消息提醒</h4>
+                    <p>投稿、审核、协作留言等关键动作会产生站内消息，减少遗漏。</p>
+                  </article>
+                  <article>
+                    <span>06</span>
+                    <h4>IP 协作留言</h4>
+                    <p>围绕单个 IP 沉淀沟通记录，方便编辑、管理员和相关编剧协同。</p>
+                  </article>
+                </div>
+              </section>
+
+              <section class="journey-section" id="creatorJourney" aria-labelledby="creatorJourneyTitle">
+                <div class="section-heading">
+                  <p class="welcome-kicker">Creator Journey</p>
+                  <h3 id="creatorJourneyTitle">创作者合作流程</h3>
+                </div>
+                <ol class="journey-list">
+                  <li><strong>了解方向</strong><span>确认平台 IP 改编方向和合作要求。</span></li>
+                  <li><strong>申请合作</strong><span>提交身份、题材偏好、作品样例和联系方式。</span></li>
+                  <li><strong>围绕 IP 投稿</strong><span>选择合适 IP 后上传改编稿件。</span></li>
+                  <li><strong>接收反馈</strong><span>编辑审核后同步处理结果和后续合作状态。</span></li>
+                </ol>
+              </section>
+
+              <section class="apply-section" id="creatorApply" aria-labelledby="creatorApplyTitle">
+                <div class="apply-copy">
+                  <p class="welcome-kicker">Apply</p>
+                  <h3 id="creatorApplyTitle">合作 / 投稿申请</h3>
+                  <p>当前先保留公开申请表单样式，后续可接入飞书表单、邮箱、企微或正式后台接口。</p>
+                </div>
+                <div class="apply-form-preview" aria-label="合作申请表单预览">
+                  <label>姓名 / 笔名<input type="text" placeholder="请填写称呼" /></label>
+                  <label>身份<input type="text" placeholder="编剧、团队、工作室等" /></label>
+                  <label>联系方式<input type="text" placeholder="邮箱、微信或手机号" /></label>
+                  <label>擅长题材<input type="text" placeholder="例如：都市、情感、悬疑、古言" /></label>
+                  <label class="wide-field">作品样例或合作诉求<textarea rows="4" placeholder="可填写作品链接、代表项目或想合作的方向"></textarea></label>
+                  <button class="site-button primary" type="button" data-role="writer">先进入编剧入口</button>
+                  <p class="form-note">表单暂未连接真实提交渠道，请通过编剧入口注册或等待后续接入正式申请渠道。</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="ip-view">
+            <div class="page-heading with-action">
+              <div>
+                <h2>总IP库</h2>
+                <p>每一行表格数据对应一个可改编IP，原文链接会保留并可直接打开。</p>
+              </div>
+              <div class="stat-pill" id="ipCount">0 个IP</div>
+            </div>
+
+            <div class="panel hidden" id="ipImportPanel">
+              <div class="panel-title">
+                <h3>导入 IP</h3>
+                <p>支持文件上传、粘贴表格内容、链接导入三种方式，导入后自动写入数据库并刷新列表。</p>
+              </div>
+
+              <div class="import-cards">
+                <section class="import-card">
+                  <div class="import-card-head">
+                    <h4>文件上传导入</h4>
+                    <p>支持 .xlsx、.xls、.csv 文件，选中后会显示文件名。</p>
+                  </div>
+                  <label class="file-chooser" for="ipFileInput">
+                    <input id="ipFileInput" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" />
+                    <span class="file-chooser-button">选择文件</span>
+                    <span class="file-chooser-name" id="ipFileName">未选择文件</span>
+                  </label>
+                  <button class="solid-button import-card-action" type="button" id="importIpFileButton">导入文件</button>
+                  <div class="import-card-hint">按第一行表头读取，列名需与原表一致。</div>
+                </section>
+
+                <section class="import-card">
+                  <div class="import-card-head">
+                    <h4>粘贴表格内容导入</h4>
+                    <p>直接粘贴 Excel / 表格内容，支持多行文本。</p>
+                  </div>
+                  <label class="full-field">
+                    <textarea id="ipPasteArea" rows="7" placeholder="直接粘贴表格内容到这里"></textarea>
+                  </label>
+                  <button class="solid-button import-card-action" type="button" id="importIpPasteButton">导入粘贴内容</button>
+                  <div class="import-card-hint">适合从飞书、Excel 复制后快速导入。</div>
+                </section>
+
+                <section class="import-card">
+                  <div class="import-card-head">
+                    <h4>链接导入</h4>
+                    <p>输入飞书或表格链接，交由后端拉取并解析。</p>
+                  </div>
+                  <label class="full-field">
+                    <input id="feishuLink" type="url" placeholder="粘贴表格链接" />
+                  </label>
+                  <button class="solid-button import-card-action" type="button" id="importIpLinkButton">导入链接</button>
+                  <div class="import-card-hint">如果链接不可访问，会显示明确失败原因。</div>
+                </section>
+              </div>
+
+              <div class="toolbar-row">
+                <button class="solid-button" type="button" id="importIpButton">导入可用内容</button>
+                <button class="ghost-button" type="button" id="clearIpButton">清空IP库</button>
+                <button class="ghost-button hidden" type="button" id="exportIpButton">导出IP</button>
+                <span class="hint-text" id="importMessage"></span>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <label>
+                原书名搜索
+                <input id="bookSearchInput" type="search" placeholder="输入原书名关键词" />
+              </label>
+              <button class="ghost-button" type="button" id="resetFilterButton">重置筛选</button>
+              <span class="hint-text" id="filterMessage"></span>
+            </div>
+
+            <div class="table-shell ip-library-shell">
+              <div class="ip-data-table" role="table" aria-label="总IP库">
+                <div class="ip-header-scroller" role="rowgroup">
+                  <div class="ip-header-grid" role="row">
+                    <div class="ip-header-cell" role="columnheader">序号</div>
+                    <div class="ip-header-cell" role="columnheader">id</div>
+                    <div class="ip-header-cell" role="columnheader">原书名</div>
+                    <div class="ip-header-cell" role="columnheader">篇幅类型</div>
+                    <div class="ip-header-cell" role="columnheader">原书字数</div>
+                    <div class="ip-header-cell" role="columnheader">
+                      <span>频道</span>
+                      <select id="channelFilter">
+                        <option value="">全部</option>
+                      </select>
+                    </div>
+                    <div class="ip-header-cell" role="columnheader">标签</div>
+                    <div class="ip-header-cell" role="columnheader">原书简介</div>
+                    <div class="ip-header-cell" role="columnheader">主角名</div>
+                    <div class="ip-header-cell" role="columnheader">
+                      <span>新评级2026</span>
+                      <select id="ratingFilter">
+                        <option value="">全部</option>
+                      </select>
+                    </div>
+                    <div class="ip-header-cell" role="columnheader">性转or原书</div>
+                    <div class="ip-header-cell" role="columnheader">全文链接</div>
+                    <div class="ip-header-cell" role="columnheader">上传稿件</div>
+                  </div>
+                </div>
+                <div class="ip-table-body" id="ipTableBody" role="rowgroup"></div>
+              </div>
+              <div class="empty-state hidden" id="ipEmptyState">暂无IP数据。编辑或管理员登录后，可上传飞书表格导入。</div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+          </section>
+
+          <section class="view" id="curated-view">
+            <div class="page-heading with-action">
+              <div>
+                <h2>编辑严选IP库</h2>
+                <p>按编辑展示各自选择上传的IP，形成编辑个人小IP库。</p>
+              </div>
+              <div class="stat-pill" id="curatedCount">0 个严选IP</div>
+            </div>
+
+            <div class="editor-choice-bar" id="editorChoiceBar"></div>
+
+            <div class="panel hidden" id="curatedImportPanel">
+              <div class="panel-title">
+                <h3 id="curatedEditorTitle">编辑严选上传</h3>
+                <p>编辑或管理员可维护当前选中编辑的严选 IP 库。</p>
+              </div>
+              <div class="import-cards">
+                <section class="import-card">
+                  <div class="import-card-head">
+                    <h4>文件上传导入</h4>
+                    <p>支持 .xlsx、.xls、.csv 文件。</p>
+                  </div>
+                  <label class="file-chooser" for="curatedFileInput">
+                    <input id="curatedFileInput" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" />
+                    <span class="file-chooser-button">选择文件</span>
+                    <span class="file-chooser-name" id="curatedFileName">未选择文件</span>
+                  </label>
+                  <button class="solid-button import-card-action" type="button" id="importCuratedFileButton">导入文件</button>
+                  <div class="import-card-hint">导入前可先确认目标编辑。</div>
+                </section>
+
+                <section class="import-card">
+                  <div class="import-card-head">
+                    <h4>粘贴表格内容导入</h4>
+                    <p>直接贴入与总 IP 库一致的字段内容。</p>
+                  </div>
+                  <label class="full-field">
+                    <textarea id="curatedPasteArea" rows="7" placeholder="粘贴表格内容"></textarea>
+                  </label>
+                  <button class="solid-button import-card-action" type="button" id="importCuratedPasteButton">导入粘贴内容</button>
+                  <div class="import-card-hint">支持从 Excel 复制后直接导入。</div>
+                </section>
+
+                <section class="import-card">
+                  <div class="import-card-head">
+                    <h4>链接导入</h4>
+                    <p>为严选库填入来源链接或来源说明。</p>
+                  </div>
+                  <label class="full-field">
+                    <input id="curatedSourceInput" type="text" placeholder="例如：编辑自选、专题推荐、人工精选" />
+                  </label>
+                  <div class="import-card-hint">链接/来源说明会记录到导入来源里。</div>
+                </section>
+              </div>
+              <div class="toolbar-row">
+                <button class="solid-button" type="button" id="importCuratedButton">开始导入</button>
+                <span class="hint-text" id="curatedMessage"></span>
+              </div>
+            </div>
+
+            <div class="table-shell">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>序号</th>
+                    <th>编辑</th>
+                    <th>id</th>
+                    <th>原书名</th>
+                    <th>篇幅类型</th>
+                    <th>频道</th>
+                    <th>标签</th>
+                    <th>全文链接</th>
+                  </tr>
+                </thead>
+                <tbody id="curatedTableBody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="curatedEmptyState">暂无编辑严选IP。</div>
+            </div>
+          </section>
+
+          <section class="view" id="submission-view">
+            <div class="page-heading">
+              <h2>稿件管理</h2>
+              <p>编剧可查看自己的上传记录；编辑查看分配给自己的稿件；管理员可查看全部稿件。</p>
+            </div>
+            <div class="table-shell">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>稿件</th>
+                    <th>关联IP</th>
+                    <th>编剧</th>
+                    <th>接收后台</th>
+                    <th>状态</th>
+                    <th>时间</th>
+                    <th>流程记录</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="submissionTableBody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="submissionEmptyState">暂无稿件。</div>
+            </div>
+          </section>
+
+          <section class="view" id="editor-view">
+            <div class="page-heading">
+              <h2>我的后台</h2>
+              <p>编辑和管理员可认领IP、接收剧本；未被认领IP的上传会随机分配到某一编辑或管理员后台。</p>
+            </div>
+            <div class="dashboard-grid">
+              <article class="metric-card">
+                <span>我名下IP</span>
+                <strong id="ownedIpMetric">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>待处理稿件</span>
+                <strong id="receivedSubmissionMetric">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>自来稿件</span>
+                <strong id="selfSubmissionMetric">0</strong>
+              </article>
+            </div>
+            <div class="backend-list" id="backendList"></div>
+          </section>
+
+          <section class="view" id="profile-view">
+            <div class="page-heading">
+              <h2>用户主页</h2>
+              <p>编剧主页展示投稿与签约情况；编辑主页展示审稿数据和公告栏。</p>
+            </div>
+            <div id="profileContent"></div>
+          </section>
+
+          <section class="view" id="admin-view">
+            <div class="page-heading">
+              <h2>权限管理</h2>
+              <p>管理员拥有最高权限，可统一添加编辑账号；编辑账号无法主动注册。</p>
+            </div>
+
+            <div class="admin-locked" id="adminLocked">
+              <div>
+                <h3>管理员权限未登录</h3>
+                <p>请从右上角“管理员入口”输入密钥后进入。</p>
+              </div>
+            </div>
+
+            <div class="admin-panel hidden" id="adminPanel">
+              <form class="editor-form" id="editorForm">
+                <label>新增编辑账号</label>
+                <div class="form-row three">
+                  <input id="editorName" name="editorName" type="text" placeholder="编辑用户名" autocomplete="off" />
+                  <input id="editorEmail" name="editorEmail" type="email" placeholder="联系邮箱" autocomplete="email" />
+                  <input id="editorPassword" name="editorPassword" type="password" placeholder="登录密码" autocomplete="new-password" />
+                  <button type="submit">新增编辑</button>
+                </div>
+              </form>
+
+              <div class="editor-table-wrap">
+                <table class="editor-table">
+                  <thead>
+                    <tr>
+                      <th>用户名</th>
+                      <th>联系邮箱</th>
+                      <th>权限</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminEditorTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <button class="close-button" type="button" id="closeLogin" aria-label="关闭登录窗口">×</button>
+        <p class="modal-kicker" id="loginKicker">登录入口</p>
+        <h2 id="loginTitle">管理员入口</h2>
+        <form id="loginForm">
+          <label class="hidden" id="penNameWrap" for="penNameInput">
+            笔名
+            <input id="penNameInput" name="penNameInput" type="text" placeholder="请输入笔名" autocomplete="username" />
+          </label>
+          <label class="hidden" id="emailWrap" for="emailInput">
+            联系邮箱
+            <input id="emailInput" name="emailInput" type="email" placeholder="请输入联系邮箱" autocomplete="email" />
+          </label>
+          <label class="hidden" id="usernameWrap" for="usernameInput">
+            用户名
+            <input id="usernameInput" name="usernameInput" type="text" placeholder="请输入用户名" autocomplete="username" />
+          </label>
+          <label id="passwordWrap" for="passwordInput">
+            管理员密钥
+            <input id="passwordInput" name="passwordInput" type="password" placeholder="请输入密钥" autocomplete="current-password" />
+          </label>
+          <p class="login-message" id="loginMessage" aria-live="polite"></p>
+          <div class="login-actions">
+            <button class="login-submit" type="submit" id="loginSubmit">登录</button>
+            <button class="ghost-button hidden" type="button" id="writerRegisterButton">注册编剧</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+      <div class="login-card">
+        <button class="close-button" type="button" id="closeUpload" aria-label="关闭上传窗口">×</button>
+        <p class="modal-kicker">Script Upload</p>
+        <h2 id="uploadTitle">剧本上传</h2>
+        <form id="scriptUploadForm">
+          <p class="upload-ip-title" id="uploadIpTitle"></p>
+          <label for="scriptFileInput">
+            上传文档
+            <input id="scriptFileInput" type="file" accept=".doc,.docx,.txt,.pdf,.rtf,.wps" />
+          </label>
+          <label for="scriptNote">
+            备注
+            <textarea id="scriptNote" rows="4" placeholder="可填写改编方向、集数规划或其他说明"></textarea>
+          </label>
+          <p class="login-message" id="uploadMessage" aria-live="polite"></p>
+          <button class="login-submit" type="submit">提交剧本</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+      <div class="login-card">
+        <button class="close-button" type="button" id="closeFeedback" aria-label="关闭反馈窗口">×</button>
+        <p class="modal-kicker">Review Feedback</p>
+        <h2 id="feedbackTitle">稿件反馈</h2>
+        <form id="feedbackForm">
+          <p class="upload-ip-title" id="feedbackSubmissionTitle"></p>
+          <label for="feedbackReason">
+            原因 / 修改建议
+            <textarea id="feedbackReason" rows="5" placeholder="请输入驳回原因或修改建议"></textarea>
+          </label>
+          <p class="login-message" id="feedbackMessage" aria-live="polite"></p>
+          <button class="login-submit" type="submit" id="feedbackSubmit">确认提交</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+      <div class="login-card wide-card">
+        <button class="close-button" type="button" id="closeMessages" aria-label="关闭消息窗口">×</button>
+        <p class="modal-kicker">Messages</p>
+        <h2 id="messageTitle">消息</h2>
+        <div class="message-list" id="messageList"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="collaborationModal" role="dialog" aria-modal="true" aria-labelledby="collaborationTitle">
+      <div class="login-card wide-card collaboration-card">
+        <button class="close-button" type="button" id="closeCollaboration" aria-label="关闭协作留言窗口">×</button>
+        <p class="modal-kicker">Collaboration</p>
+        <h2 id="collaborationTitle">协作留言</h2>
+        <p class="upload-ip-title" id="collaborationIpTitle"></p>
+        <div class="collaboration-list" id="collaborationList"></div>
+        <form id="collaborationForm">
+          <label for="collaborationBody">
+            新增留言
+            <textarea id="collaborationBody" rows="4" maxlength="1000" placeholder="填写选题判断、改编建议、审稿意见或待跟进事项"></textarea>
+          </label>
+          <p class="login-message" id="collaborationMessage" aria-live="polite"></p>
+          <button class="login-submit" type="submit">发送留言</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
